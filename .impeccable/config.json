@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "eval/labels/index.html"
+        ],
+        "createdAt": "2026-10-30T17:07:30.403Z",
+        "reason": "assistant judgment, not user confirmed: flagged text is near-white #ecebe6 on dark amber #4a3d12 (about 9:1 contrast), not gray"
+      }
+    ]
+  }
+}
