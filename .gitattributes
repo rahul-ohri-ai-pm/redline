@@ -1,1 +1,4 @@
 tests/fixtures/parse/** -text
+
+# Gold-set sentences are matched character for character; never convert line endings.
+eval/gold-set/** -text

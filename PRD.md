@@ -176,6 +176,37 @@ Ranked by danger, for clauses that pass the relevance filter:
    ranked by danger — relevance to this renter's situation takes
    precedence over ranking clauses no one asked about.
 
+## How we measure it
+
+`npm run eval` runs a gold set of documents, each with a known list of planted
+clauses, through the same analysis call `npm run smoke` uses, against the live
+model. It reports three numbers. Every rate is printed as a count over a count
+and as a percentage, and each run is saved under `eval-runs/`.
+
+- **Recall.** Planted clauses found, out of planted clauses of the types this
+  brief says the product flags. Those are the two types the gold set shares with
+  "My red lines": hidden/wallet-impacting fees and auto-renewal. A clause counts
+  as found when a flag quotes a sentence that overlaps the planted one. Whether
+  the flag also named the right type is reported on its own line. The gold set
+  also plants arbitration, unilateral modification, non-compete, limitation of
+  liability and indemnification. The brief does not list those, so they are out
+  of scope and are never counted as misses.
+- **Groundedness.** Flags whose quoted sentence appears in the document
+  character for character, out of every flag the model returned, counted before
+  the engine's citation check drops the ones that fail. This is the same
+  invariant as "What good looks like", measured on the model instead of assumed
+  from the engine.
+- **Clean documents.** How many flags come back on the documents that should
+  come back clean, and how many of those documents come back with none.
+- **A document whose model call fails** is left out of every rate, and the run
+  says how many were left out. A failed call is never a miss.
+
+**The limit.** A model wrote the gold set, so these numbers are an upper bound
+and never a promise to a reader. The documents are also not residential leases,
+only two of the six ranked clause types have anything planted, and the in-scope
+count is small. No figure from this suite goes in copy a renter sees. The method
+and the decisions behind it are in `eval/README.md`.
+
 ## The calls I made, and what I gave up
 
 - **Chose renters over freelancers, small businesses, and ToS-signers.**
@@ -271,7 +302,9 @@ Ranked by danger, for clauses that pass the relevance filter:
   named in "What good looks like" verify citation integrity and structural
   completeness (every flag has a bucket, every report has a disclaimer) —
   none of them verify that the *judgment* is correct. That's a build/QA
-  decision for whoever scopes implementation, not settled here.
+  decision for whoever scopes implementation, not settled here. A partial
+  answer now exists in "How we measure it": a synthetic gold set that covers
+  two of the six clause types and is not made of leases.
 
 ## What the research could not tell us
 
