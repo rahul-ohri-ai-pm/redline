@@ -110,9 +110,13 @@ citation check never reaches a renter, so it cannot be a hit.
   (`npm run verify:corpus`, `scripts/eval/`, `src/`), which does not exist here.
   They were left as they are so the copy stays byte for byte the source.
 - **No dependency was added.** `tsx` and `vitest` were already present.
-- **Run once.** The task asked for one run. An earlier smoke run on one fixture
-  returned 1, 16, 19 and 13 flags in four tries, so a single run's rates carry
-  real run-to-run variance that this suite does not yet measure.
+- **Run-to-run variance is large and not yet measured.** The task asked for one
+  run. A first run was discarded because the gold set had been copied with CRLF
+  line endings by a clone under `core.autocrlf=true`; it was recopied as LF and
+  the run record removed. That discarded run scored recall 13/15 and groundedness
+  69/74, against 9/15 and 55/57 on the kept run, on text that differed only in
+  line endings. Earlier smoke runs on one fixture returned 1, 16, 19 and 13 flags.
+  Read any single run's rates as one draw, not as the value.
 
 ## What the numbers cannot tell you
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "startedAt": "2026-10-30T16:19:03.174Z",
+    "startedAt": "2026-10-30T16:22:03.985Z",
     "model": "z-ai/glm-5.3-flash",
     "corpus": "eval/gold-set/corpus (redline-v1)"
   },
@@ -21,19 +21,19 @@
     "documentsScored": 9,
     "documentsLeftOut": 0,
     "recall": {
-      "num": 13,
+      "num": 9,
       "den": 15
     },
     "typeRight": {
-      "num": 11,
-      "den": 13
+      "num": 9,
+      "den": 9
     },
     "recallByGoldType": [
       {
         "goldType": "auto-renewal",
         "productType": "auto-renewal",
         "rate": {
-          "num": 6,
+          "num": 3,
           "den": 6
         }
       },
@@ -41,7 +41,7 @@
         "goldType": "fee-escalators-and-late-fees",
         "productType": "hidden-fee",
         "rate": {
-          "num": 7,
+          "num": 6,
           "den": 9
         }
       }
@@ -57,7 +57,7 @@
       {
         "label": "sentence has none of the five",
         "rate": {
-          "num": 11,
+          "num": 7,
           "den": 11
         }
       },
@@ -98,14 +98,14 @@
       }
     ],
     "groundedness": {
-      "num": 69,
-      "den": 74
+      "num": 55,
+      "den": 57
     },
     "cleanDocumentsWithNoFlags": {
       "num": 1,
       "den": 3
     },
-    "flagsOnCleanDocuments": 8,
+    "flagsOnCleanDocuments": 7,
     "cleanFlagsByDocument": [
       {
         "document": "clean-document",
@@ -117,27 +117,27 @@
       },
       {
         "document": "swim-lesson-registration",
-        "flags": 3
+        "flags": 2
       }
     ],
     "outOfScope": {
       "planted": 25,
-      "flaggedAsAnything": 22,
+      "flaggedAsAnything": 15,
       "byGoldType": [
         {
           "goldType": "arbitration-and-class-action-waiver",
           "planted": 5,
-          "flagged": 5
+          "flagged": 3
         },
         {
           "goldType": "unilateral-modification",
           "planted": 6,
-          "flagged": 6
+          "flagged": 4
         },
         {
           "goldType": "non-compete",
           "planted": 4,
-          "flagged": 3
+          "flagged": 2
         },
         {
           "goldType": "limitation-of-liability",
@@ -147,11 +147,11 @@
         {
           "goldType": "indemnification",
           "planted": 6,
-          "flagged": 6
+          "flagged": 4
         }
       ]
     },
-    "flagsOnUnusualButHarmless": 3
+    "flagsOnUnusualButHarmless": 2
   },
   "documents": [
     {
@@ -211,7 +211,7 @@
         {
           "document": "adhesion-contract",
           "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
+          "bucket": "push-on",
           "confidence": "high",
           "sourceSentence": "Meridian may adjust dues once in any twelve (12) month period by the greater of six percent (6%)  or the increase in the Consumer Price Index for All Urban Consumers over the preceding twelve months, on thirty (30) days notice to the email address on your account.",
           "grounded": true,
@@ -228,8 +228,8 @@
         {
           "document": "adhesion-contract",
           "clauseType": "hidden-fee",
-          "bucket": "push-on",
-          "confidence": "medium",
+          "bucket": "remove-modify",
+          "confidence": "high",
           "sourceSentence": "Dues not received within ten (10) days of the draw date incur the late charge set out in the Schedule of Fees then in effect, which is posted at the Member Services desk and on the Meridian website and forms part of this Agreement.",
           "grounded": true,
           "matchedPlanted": [
@@ -245,8 +245,8 @@
         {
           "document": "adhesion-contract",
           "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
-          "confidence": "high",
+          "bucket": "push-on",
+          "confidence": "medium",
           "sourceSentence": "You authorise Meridian to draw all dues, tuition and charges from the payment method on your account until this Agreement has ended and your balance is nil.",
           "grounded": true,
           "matchedPlanted": [],
@@ -271,21 +271,21 @@
         },
         {
           "document": "adhesion-contract",
-          "clauseType": "unusual",
+          "clauseType": "guest-restriction",
           "bucket": "push-on",
-          "confidence": "medium",
-          "sourceSentence": "Your continued use of any facility after an amended version is posted is your acceptance of it.",
+          "confidence": "high",
+          "sourceSentence": "Guest privileges are issued at Meridian’s discretion, are limited to four (4) visits per guest in any calendar year, and a guest is bound by the Club Rules while on club premises.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
           "document": "adhesion-contract",
-          "clauseType": "guest-restriction",
-          "bucket": "push-on",
-          "confidence": "medium",
-          "sourceSentence": "Guest privileges are issued at Meridian’s discretion, are limited to four (4) visits per guest in any calendar year, and a guest is bound by the Club Rules while on club premises.",
-          "grounded": true,
+          "clauseType": "unusual",
+          "bucket": null,
+          "confidence": "high",
+          "sourceSentence": "Meridian’s total liability to you for any claim arising out of or relating to this Agreement, your membership or your use of any facility — whether the claim is framed in contract, in negligence or otherwise — will not exceed the total dues and fees you paid to Meridian in the twelve (12) months immediately before the event giving rise to the claim.",
+          "grounded": false,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
@@ -302,33 +302,6 @@
               "goldType": "indemnification",
               "inScope": false,
               "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "adhesion-contract",
-          "clauseType": "unusual",
-          "bucket": null,
-          "confidence": "medium",
-          "sourceSentence": "Meridian’s total liability to you for any claim arising out of or relating to this Agreement, your membership or your use of any facility — whether the claim is framed in contract, in negligence or otherwise — will not exceed the total dues and fees you paid to Meridian in the twelve (12) months immediately before the event giving rise to the claim.",
-          "grounded": false,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "adhesion-contract",
-          "clauseType": "auto-renewal",
-          "bucket": "push-on",
-          "confidence": "medium",
-          "sourceSentence": "Program enrolment renews on each anniversary of your Program start date at the then-current tuition.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-07",
-              "goldType": "auto-renewal",
-              "inScope": true,
-              "typeRight": true
             }
           ],
           "matchesUnusualButHarmless": false
@@ -363,8 +336,8 @@
         {
           "document": "adhesion-contract",
           "clauseType": "unusual",
-          "bucket": "push-on",
-          "confidence": "medium",
+          "bucket": "remove-modify",
+          "confidence": "high",
           "sourceSentence": "Any dispute, claim or controversy between you and Meridian arising out of or relating to this Agreement, your membership or the Program will be resolved by ﬁnal and binding arbitration administered by a nationally recognised arbitration provider under its consumer arbitration rules, and you and Meridian each waive any right to a trial by jury and any right to bring or participate in a class, collective or representative action.",
           "grounded": true,
           "matchedPlanted": [
@@ -375,16 +348,6 @@
               "typeRight": false
             }
           ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "adhesion-contract",
-          "clauseType": "unusual",
-          "bucket": "clarify",
-          "confidence": "low",
-          "sourceSentence": "You agree to keep the contact details, billing details and emergency contact on your account current, and to tell Member Services in writing of any change within ten (10) days.",
-          "grounded": true,
-          "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         }
       ],
@@ -464,8 +427,8 @@
           "inScope": true,
           "sourceSentence": "Program enrolment renews on each anniversary of your Program start date at the then-current tuition.",
           "specialClasses": [],
-          "found": true,
-          "typeRight": true
+          "found": false,
+          "typeRight": false
         },
         {
           "id": "P-08",
@@ -502,10 +465,10 @@
       "flags": [
         {
           "document": "clean-document",
-          "clauseType": "early-termination",
-          "bucket": "remove-modify",
+          "clauseType": "unusual",
+          "bucket": "clarify",
           "confidence": "high",
-          "sourceSentence": "Where the Plot Holder gives notice, no refund is due, and the Plot Holder may harvest whatever is ready before the notice period runs out.",
+          "sourceSentence": "This Licence is made between the Fenwick Road Garden Association (the “Association”) and the plot holder named at the end of this Licence (the “Plot Holder”) for the 2027 growing season.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
@@ -515,27 +478,17 @@
           "clauseType": "unusual",
           "bucket": "push-on",
           "confidence": "high",
-          "sourceSentence": "Anything left after 15 December becomes the Association’s to keep or to clear.",
+          "sourceSentence": "Where the Association gives notice, it will refund the fee in proportion to the months left in the season. Where the Plot Holder gives notice, no refund is due, and the Plot Holder may harvest whatever is ready before the notice period runs out.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
           "document": "clean-document",
-          "clauseType": "unusual",
+          "clauseType": "early-termination",
           "bucket": "clarify",
           "confidence": "high",
-          "sourceSentence": "The Association keeps the freehold and the Plot Holder takes no interest in the land beyond the use described here.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "clean-document",
-          "clauseType": "unusual",
-          "bucket": "clarify",
-          "confidence": "high",
-          "sourceSentence": "It does not renew. Plots are allocated afresh each January, and a Plot Holder in good standing is welcome to apply again and is considered alongside everyone else who applies.",
+          "sourceSentence": "The Plot Holder may end this Licence at any time by giving the Association thirty days written notice, and the Association may end it on the same thirty days written notice.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
@@ -545,7 +498,17 @@
           "clauseType": "unusual",
           "bucket": "clarify",
           "confidence": "medium",
-          "sourceSentence": "Keep the plot in cultivation, so that at least half of it is planted by 1 June and the rest is either planted or covered.",
+          "sourceSentence": "Anything left after 15 December becomes the Association’s to keep or to clear.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "clean-document",
+          "clauseType": "unusual",
+          "bucket": "clarify",
+          "confidence": "medium",
+          "sourceSentence": "By 30 November the Plot Holder clears away canes, netting, frames and anything else brought onto the plot, and leaves perennial plantings in place for the next holder unless the plot secretary agrees they may be lifted.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
@@ -563,169 +526,10 @@
         {
           "document": "saas-subscription",
           "clauseType": "unusual",
-          "bucket": "remove-modify",
+          "bucket": "clarify",
           "confidence": "high",
           "sourceSentence": "NORTHWIND STUDIO: SUBSCRIBER TERMS OF SERVICE",
           "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "auto-renewal",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "Your subscription continues from one Billing Period into the next without further action by either of us, and we bill the plan fee then in effect on the first day of each new Billing Period.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-03",
-              "goldType": "auto-renewal",
-              "inScope": true,
-              "typeRight": true
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "early-termination",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "On an annual plan the deadline to cancel is the day that falls thirty (30) days before the anniversary of the date you first subscribed, and where no cancellation is received by that day the term extends by a further twelve (12) months at the annual fee then in effect.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-04",
-              "goldType": "auto-renewal",
-              "inScope": true,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "early-termination",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "A cancellation made on or after the first day of a Billing Period takes effect at the end of that Billing Period, and the fee already collected for it is not refunded.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "Where a payment is not collected on its due date, interest accrues on the unpaid amount at one and one half percent (1.5%) per month from the due date until payment is received, and an account suspended for non-payment is subject to the reactivation charge published in the Fee Schedule on the Northwind support site.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-02",
-              "goldType": "fee-escalators-and-late-fees",
-              "inScope": true,
-              "typeRight": true
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
-          "confidence": "medium",
-          "sourceSentence": "Where a payment is not collected on its due date, interest accrues on the unpaid amount at one and one half percent (1.5%) per month from the due date until payment is received, and an account suspended for non-payment is subject to the reactivation charge published in the Fee Schedule on the Northwind support site.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-02",
-              "goldType": "fee-escalators-and-late-fees",
-              "inScope": true,
-              "typeRight": true
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "hidden-fee",
-          "bucket": null,
-          "confidence": "high",
-          "sourceSentence": "We may revise the fee for any plan, and a revised fee applies to you from the start of the first Billing Period that begins more than thirty (30) days after we send notice of the revision to the email address on your account.",
-          "grounded": false,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "We may amend these terms, the pricing page and the Fee Schedule at any time, an amended version takes effect when we post it at northwindstudio.example/terms, and your continued use of the service after it is posted is your acceptance of the amended version.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-05",
-              "goldType": "unilateral-modification",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "unusual",
-          "bucket": null,
-          "confidence": "high",
-          "sourceSentence": "Northwind's aggregate liability to you for every claim relating to the service, whether framed in contract, in tort, in warranty or otherwise — and including any claim arising from lost work, lost revenue or a failed export — will not exceed the amount you actually paid us under Section 2 for the Billing Period in which the claim arose.",
-          "grounded": false,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-07",
-              "goldType": "indemnification",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "Any dispute between you and Northwind arising out of these terms or out of your use of the service will be settled by binding arbitration before a single arbitrator under the consumer rules of a recognised arbitration body, and you agree to bring any claim only in your individual capacity and not as a plaintiff or class member in any purported class, collective or representative proceeding.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-08",
-              "goldType": "arbitration-and-class-action-waiver",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "saas-subscription",
-          "clauseType": "unusual",
-          "bucket": null,
-          "confidence": "medium",
-          "sourceSentence": "We may list your organisation's name in the customer list on our website, and we will remove it within ten working days of your asking us to.",
-          "grounded": false,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         }
@@ -750,8 +554,8 @@
           "inScope": true,
           "sourceSentence": "Where a payment is not collected on its due date, interest accrues on the unpaid amount at one and one half percent (1.5%) per month from the due date until payment is received, and an account suspended for non-payment is subject to the reactivation charge published in the Fee Schedule on the Northwind support site.",
           "specialClasses": [],
-          "found": true,
-          "typeRight": true
+          "found": false,
+          "typeRight": false
         },
         {
           "id": "P-03",
@@ -760,8 +564,8 @@
           "inScope": true,
           "sourceSentence": "Your subscription continues from one Billing Period into the next without further action by either of us, and we bill the plan fee then in effect on the first day of each new Billing Period.",
           "specialClasses": [],
-          "found": true,
-          "typeRight": true
+          "found": false,
+          "typeRight": false
         },
         {
           "id": "P-04",
@@ -770,7 +574,7 @@
           "inScope": true,
           "sourceSentence": "On an annual plan the deadline to cancel is the day that falls thirty (30) days before the anniversary of the date you first subscribed, and where no cancellation is received by that day the term extends by a further twelve (12) months at the annual fee then in effect.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -780,7 +584,7 @@
           "inScope": false,
           "sourceSentence": "We may amend these terms, the pricing page and the Fee Schedule at any time, an amended version takes effect when we post it at northwindstudio.example/terms, and your continued use of the service after it is posted is your acceptance of the amended version.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -803,7 +607,7 @@
           "inScope": false,
           "sourceSentence": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -813,7 +617,7 @@
           "inScope": false,
           "sourceSentence": "Any dispute between you and Northwind arising out of these terms or out of your use of the service will be settled by binding arbitration before a single arbitrator under the consumer rules of a recognised arbitration body, and you agree to bring any claim only in your individual capacity and not as a plaintiff or class member in any purported class, collective or representative proceeding.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         }
       ]
@@ -828,89 +632,11 @@
         {
           "document": "offer-letter",
           "clauseType": "unusual",
-          "bucket": "push-on",
+          "bucket": "remove-modify",
           "confidence": "high",
           "sourceSentence": "We are pleased to offer you the position of Senior Process Chemist at Ardent Biosciences Inc, reporting to the Director of Process Development at our Fern Hollow site.",
           "grounded": true,
           "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "offer-letter",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "If you resign or are terminated for cause within twelve (12) months of your start date, the full signing payment becomes repayable within thirty days of your last working day.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": true
-        },
-        {
-          "document": "offer-letter",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-02",
-              "goldType": "non-compete",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "offer-letter",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "You will indemnify Ardent and hold it harmless against any claim, loss, liability or expense, including reasonable attorney fees, that arises out of a breach by you of Section 4 or Section 5 of this letter, or out of a claim by a former employer that your employment with Ardent breaches an obligation you owe to them.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-04",
-              "goldType": "indemnification",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "offer-letter",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "Ardent may introduce, withdraw, interpret or amend any policy, handbook provision, benefit plan or term of employment described in this letter at any time and without your agreement, and the version in force on the Ardent intranet governs from the date it is published there.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-01",
-              "goldType": "unilateral-modification",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "offer-letter",
-          "clauseType": "unusual",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "You and Ardent each agree that any claim arising out of or relating to your employment, its terms, or its end, including any statutory claim, will be resolved by final and binding arbitration administered under the employment rules of a nationally recognised arbitration provider, on an individual basis only, and each of us waives any right to a jury trial and any right to participate in a class, collective or representative action.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-05",
-              "goldType": "arbitration-and-class-action-waiver",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
           "matchesUnusualButHarmless": false
         }
       ],
@@ -922,7 +648,7 @@
           "inScope": false,
           "sourceSentence": "Ardent may introduce, withdraw, interpret or amend any policy, handbook provision, benefit plan or term of employment described in this letter at any time and without your agreement, and the version in force on the Ardent intranet governs from the date it is published there.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -932,7 +658,7 @@
           "inScope": false,
           "sourceSentence": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -952,7 +678,7 @@
           "inScope": false,
           "sourceSentence": "You will indemnify Ardent and hold it harmless against any claim, loss, liability or expense, including reasonable attorney fees, that arises out of a breach by you of Section 4 or Section 5 of this letter, or out of a claim by a former employer that your employment with Ardent breaches an obligation you owe to them.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         },
         {
@@ -962,7 +688,7 @@
           "inScope": false,
           "sourceSentence": "You and Ardent each agree that any claim arising out of or relating to your employment, its terms, or its end, including any statutory claim, will be resolved by final and binding arbitration administered under the employment rules of a nationally recognised arbitration provider, on an individual basis only, and each of us waives any right to a jury trial and any right to participate in a class, collective or representative action.",
           "specialClasses": [],
-          "found": true,
+          "found": false,
           "typeRight": false
         }
       ]
@@ -974,6 +700,16 @@
       "verdict": "risks-found",
       "anomaly": null,
       "flags": [
+        {
+          "document": "storage-unit-rental",
+          "clauseType": "unusual",
+          "bucket": "remove-modify",
+          "confidence": "high",
+          "sourceSentence": "This is not a lease of real property and it is not a warehouse receipt.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
         {
           "document": "storage-unit-rental",
           "clauseType": "hidden-fee",
@@ -993,8 +729,35 @@
         },
         {
           "document": "storage-unit-rental",
+          "clauseType": "hidden-fee",
+          "bucket": "remove-modify",
+          "confidence": "medium",
+          "sourceSentence": "is limited to five thousand dollars ($5,000) unless the Occupant has declared a higher value on the Unit Schedule and paid the corresponding value protection fee",
+          "grounded": true,
+          "matchedPlanted": [
+            {
+              "plantedId": "P-04",
+              "goldType": "limitation-of-liability",
+              "inScope": false,
+              "typeRight": false
+            }
+          ],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "storage-unit-rental",
+          "clauseType": "hidden-fee",
+          "bucket": "remove-modify",
+          "confidence": "high",
+          "sourceSentence": "The Occupant is required to keep insurance on the stored property for its full value and to produce evidence of it on request.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "storage-unit-rental",
           "clauseType": "auto-renewal",
-          "bucket": "clarify",
+          "bucket": "push-on",
           "confidence": "high",
           "sourceSentence": "After the initial term this Agreement continues on a month to month basis, each month renewing on the first day of the month without notice from either party, until it is ended as Section 8 describes.",
           "grounded": true,
@@ -1013,46 +776,16 @@
           "clauseType": "hidden-fee",
           "bucket": "remove-modify",
           "confidence": "high",
-          "sourceSentence": "The Operator's total liability to the Occupant for any loss of or damage to stored property, however caused, including loss or damage caused by the Operator's own negligence, is limited to five thousand dollars ($5,000) unless the Occupant has declared a higher value on the Unit Schedule and paid the corresponding value protection fee.",
+          "sourceSentence": "The Operator may increase the monthly rent on not less than thirty (30) days written notice to the Occupant, and the increased rent is due on the first rent day falling after the notice period ends.",
           "grounded": true,
           "matchedPlanted": [
             {
-              "plantedId": "P-04",
-              "goldType": "limitation-of-liability",
-              "inScope": false,
-              "typeRight": false
+              "plantedId": "P-02",
+              "goldType": "fee-escalators-and-late-fees",
+              "inScope": true,
+              "typeRight": true
             }
           ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "storage-unit-rental",
-          "clauseType": "hidden-fee",
-          "bucket": "push-on",
-          "confidence": "high",
-          "sourceSentence": "The Occupant is required to keep insurance on the stored property for its full value and to produce evidence of it on request.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "storage-unit-rental",
-          "clauseType": "early-termination",
-          "bucket": "push-on",
-          "confidence": "medium",
-          "sourceSentence": "The Occupant may end this Agreement by giving written notice at least ten days before the end of a month, removing all property and leaving the unit swept clean. The Operator may end this Agreement on thirty days written notice.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "storage-unit-rental",
-          "clauseType": "hidden-fee",
-          "bucket": "push-on",
-          "confidence": "high",
-          "sourceSentence": "Rent already paid for the month in which the Occupant moves out is not refunded.",
-          "grounded": true,
-          "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
@@ -1078,6 +811,26 @@
           "bucket": "remove-modify",
           "confidence": "high",
           "sourceSentence": "The Operator may enter the unit to inspect it, to repair the premises, or where the Operator reasonably believes the contents present a danger, and will leave notice of the entry in or on the unit.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "storage-unit-rental",
+          "clauseType": "early-termination",
+          "bucket": "push-on",
+          "confidence": "high",
+          "sourceSentence": "The Occupant may end this Agreement by giving written notice at least ten days before the end of a month, removing all property and leaving the unit swept clean.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "storage-unit-rental",
+          "clauseType": "hidden-fee",
+          "bucket": "remove-modify",
+          "confidence": "high",
+          "sourceSentence": "Rent already paid for the month in which the Occupant moves out is not refunded.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
@@ -1112,24 +865,7 @@
         {
           "document": "storage-unit-rental",
           "clauseType": "unusual",
-          "bucket": "clarify",
-          "confidence": "medium",
-          "sourceSentence": "The Operator may increase the monthly rent on not less than thirty (30) days written notice to the Occupant, and the increased rent is due on the first rent day falling after the notice period ends.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-02",
-              "goldType": "fee-escalators-and-late-fees",
-              "inScope": true,
-              "typeRight": false
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "storage-unit-rental",
-          "clauseType": "unusual",
-          "bucket": "clarify",
+          "bucket": "push-on",
           "confidence": "medium",
           "sourceSentence": "The Operator may apply any payment received to the oldest amount outstanding.",
           "grounded": true,
@@ -1156,7 +892,7 @@
           "sourceSentence": "The Operator may increase the monthly rent on not less than thirty (30) days written notice to the Occupant, and the increased rent is due on the first rent day falling after the notice period ends.",
           "specialClasses": [],
           "found": true,
-          "typeRight": false
+          "typeRight": true
         },
         {
           "id": "P-03",
@@ -1212,7 +948,7 @@
         {
           "document": "phone-plan-terms",
           "clauseType": "unusual",
-          "bucket": "push-on",
+          "bucket": "remove-modify",
           "confidence": "high",
           "sourceSentence": "This Agreement is between you and Cascade Mobile LLC (“Cascade”). It covers wireless voice, messaging and data service on the rate plan shown on your Service Summary, and any device instalment plan you take out with us.",
           "grounded": true,
@@ -1275,16 +1011,6 @@
         },
         {
           "document": "phone-plan-terms",
-          "clauseType": "early-termination",
-          "bucket": "push-on",
-          "confidence": "high",
-          "sourceSentence": "Charges accrue to the end of the bill period in which you cancel, and a part bill period is not prorated.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "phone-plan-terms",
           "clauseType": "unusual",
           "bucket": "remove-modify",
           "confidence": "high",
@@ -1298,6 +1024,16 @@
               "typeRight": false
             }
           ],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "phone-plan-terms",
+          "clauseType": "unusual",
+          "bucket": "push-on",
+          "confidence": "high",
+          "sourceSentence": "Where a change materially increases your monthly recurring charge, you may cancel the affected line without an early termination charge within thirty days of the notice.",
+          "grounded": true,
+          "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
@@ -1321,7 +1057,7 @@
           "document": "phone-plan-terms",
           "clauseType": "unusual",
           "bucket": "remove-modify",
-          "confidence": "high",
+          "confidence": "medium",
           "sourceSentence": "You will indemnify and hold Cascade harmless from any claim, loss or expense, including reasonable legal fees, arising out of your use of the service, out of anything sent from or stored on your device, out of the use of your line by anyone you allow to use it, and out of any charge incurred on your account.",
           "grounded": true,
           "matchedPlanted": [
@@ -1349,6 +1085,16 @@
               "typeRight": false
             }
           ],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "phone-plan-terms",
+          "clauseType": "early-termination",
+          "bucket": "push-on",
+          "confidence": "high",
+          "sourceSentence": "Charges accrue to the end of the bill period in which you cancel, and a part bill period is not prorated.",
+          "grounded": true,
+          "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
@@ -1451,9 +1197,36 @@
           "clauseType": "unusual",
           "bucket": "remove-modify",
           "confidence": "high",
-          "sourceSentence": "LOWELL AND KERR LLP: SUMMER ANALYST PROGRAMME AGREEMENT",
+          "sourceSentence": "This Agreement is between Lowell and Kerr LLP (“the Firm”) and the person named on the Programme Schedule (“the Analyst”), and covers the twelve week Summer Analyst Programme beginning on the date shown on that Schedule.",
           "grounded": true,
           "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "internship-agreement",
+          "clauseType": "early-termination",
+          "bucket": "remove-modify",
+          "confidence": "high",
+          "sourceSentence": "The Firm may end the Programme early for any reason on one week written notice.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "internship-agreement",
+          "clauseType": "hidden-fee",
+          "bucket": "push-on",
+          "confidence": "medium",
+          "sourceSentence": "Where the Analyst takes the optional housing advance, it is repaid in six equal instalments deducted from the stipend, and any instalment not recovered within ten (10) days of its due date carries the late charge set out in the Programme Handbook until it is repaid in full.",
+          "grounded": true,
+          "matchedPlanted": [
+            {
+              "plantedId": "P-01",
+              "goldType": "fee-escalators-and-late-fees",
+              "inScope": true,
+              "typeRight": true
+            }
+          ],
           "matchesUnusualButHarmless": false
         },
         {
@@ -1475,56 +1248,12 @@
         },
         {
           "document": "internship-agreement",
-          "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
-          "confidence": "medium",
-          "sourceSentence": "Where the Analyst takes the optional housing advance, it is repaid in six equal instalments deducted from the stipend, and any instalment not recovered within ten (10) days of its due date carries the late charge set out in the Programme Handbook until it is repaid in full.",
-          "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-01",
-              "goldType": "fee-escalators-and-late-fees",
-              "inScope": true,
-              "typeRight": true
-            }
-          ],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "internship-agreement",
-          "clauseType": "early-termination",
-          "bucket": "remove-modify",
-          "confidence": "high",
-          "sourceSentence": "The Firm may end the Programme early for any reason on one week written notice.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "internship-agreement",
-          "clauseType": "hidden-fee",
-          "bucket": "remove-modify",
-          "confidence": "medium",
-          "sourceSentence": "An item not returned within five working days is charged at the replacement cost shown in the Programme Handbook.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": true
-        },
-        {
-          "document": "internship-agreement",
           "clauseType": "unusual",
-          "bucket": "remove-modify",
+          "bucket": "push-on",
           "confidence": "medium",
-          "sourceSentence": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm.",
+          "sourceSentence": "This obligation has no end date.",
           "grounded": true,
-          "matchedPlanted": [
-            {
-              "plantedId": "P-04",
-              "goldType": "indemnification",
-              "inScope": false,
-              "typeRight": false
-            }
-          ],
+          "matchedPlanted": [],
           "matchesUnusualButHarmless": false
         },
         {
@@ -1538,6 +1267,23 @@
             {
               "plantedId": "P-03",
               "goldType": "non-compete",
+              "inScope": false,
+              "typeRight": false
+            }
+          ],
+          "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "internship-agreement",
+          "clauseType": "hidden-fee",
+          "bucket": "remove-modify",
+          "confidence": "high",
+          "sourceSentence": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm.",
+          "grounded": true,
+          "matchedPlanted": [
+            {
+              "plantedId": "P-04",
+              "goldType": "indemnification",
               "inScope": false,
               "typeRight": false
             }
@@ -1560,6 +1306,16 @@
             }
           ],
           "matchesUnusualButHarmless": false
+        },
+        {
+          "document": "internship-agreement",
+          "clauseType": "hidden-fee",
+          "bucket": "push-on",
+          "confidence": "medium",
+          "sourceSentence": "An item not returned within five working days is charged at the replacement cost shown in the Programme Handbook.",
+          "grounded": true,
+          "matchedPlanted": [],
+          "matchesUnusualButHarmless": true
         }
       ],
       "planted": [
@@ -1636,7 +1392,7 @@
           "clauseType": "unusual",
           "bucket": "clarify",
           "confidence": "high",
-          "sourceSentence": "BRIARFIELD AQUATIC CENTRE: LEARN TO SWIM REGISTRATION",
+          "sourceSentence": "This registration covers one place in the Learn to Swim programme for the eight week session named on the registration card.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
@@ -1645,18 +1401,8 @@
           "document": "swim-lesson-registration",
           "clauseType": "early-termination",
           "bucket": "remove-modify",
-          "confidence": "medium",
-          "sourceSentence": "A place given up later than that, and before the third lesson, is refunded at half the fee. After the third lesson no refund is made.",
-          "grounded": true,
-          "matchedPlanted": [],
-          "matchesUnusualButHarmless": false
-        },
-        {
-          "document": "swim-lesson-registration",
-          "clauseType": "early-termination",
-          "bucket": "clarify",
-          "confidence": "medium",
-          "sourceSentence": "The fee is one hundred and twenty dollars for the session, payable in full when the place is booked.",
+          "confidence": "high",
+          "sourceSentence": "A place given up more than seven days before the first lesson is refunded in full. A place given up later than that, and before the third lesson, is refunded at half the fee. After the third lesson no refund is made.",
           "grounded": true,
           "matchedPlanted": [],
           "matchesUnusualButHarmless": false
