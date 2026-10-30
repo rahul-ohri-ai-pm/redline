@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "updatedAt": "2026-10-30T17:23:46.239Z",
+  "labels": {
+    "1": {
+      "document": "adhesion-contract",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "2": {
+      "document": "adhesion-contract",
+      "label": "FAIL",
+      "note": "Not exactly hidden fee more on giving authority of transactions ? is there a clause like that ?",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "",
+          "changedAt": "2026-10-30T17:19:12.690Z"
+        }
+      ]
+    },
+    "3": {
+      "document": "clean-document",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "4": {
+      "document": "internship-agreement",
+      "label": "FAIL",
+      "note": "",
+      "history": []
+    },
+    "5": {
+      "document": "internship-agreement",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "6": {
+      "document": "offer-letter",
+      "label": "FAIL",
+      "note": "",
+      "history": []
+    },
+    "7": {
+      "document": "phone-plan-terms",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "8": {
+      "document": "saas-subscription",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "9": {
+      "document": "storage-unit-rental",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    },
+    "10": {
+      "document": "swim-lesson-registration",
+      "label": "PASS",
+      "note": "",
+      "history": []
+    }
+  },
+  "judgingChange": ""
+}

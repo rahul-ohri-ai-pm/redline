@@ -1,0 +1,59 @@
+{
+  "run": 1,
+  "judgedAt": "2026-10-30T17:29:54.828Z",
+  "judge": "fresh general-purpose subagent, no tools used, saw only the rubric and the ten flags",
+  "flagsFile": "eval/labels/flags.json",
+  "rubric": "# Rubric for judging a flag\n\nA review tool read an agreement and raised flags. Each flag gives a document name,\na clause type, a quoted sentence and the paragraph around it. You decide, for each\nflag, PASS or FAIL.\n\n## The rule\n\nPASS if the quoted sentence really is the kind of clause the flag names and really\ncosts the reader something. Otherwise FAIL.\n\nBoth halves have to hold. A sentence that is the named kind of clause but costs the\nreader nothing is a FAIL. A sentence that costs the reader something but is not the\nnamed kind of clause is a FAIL.\n\nThe reader is the person who signs the agreement, not the party who wrote it.\n\n## Not part of the rule\n\n- Severity, action bucket, or the tool's confidence. Ignore them.\n- Whether the quoted sentence is copied exactly from the document. Code already\n  checks that. Assume it is.\n- Whether you would have flagged this sentence yourself, or whether other sentences\n  deserved a flag more. Judge only the sentence in front of you.\n\n## What each clause type means\n\nThese are the product's own definitions. The tool flags seven kinds of clause.\n\n1. **Hidden/wallet-impacting fees.** \"The most direct, hardest-to-reverse cost a\n   renter can be hit with after signing.\"\n2. **Auto-renewal of the lease term.** \"Locks the renter into another term or rate\n   they didn't actively choose; the harm compounds the longer it goes unnoticed.\"\n3. **Security deposit deduction terms.** \"Usually the single largest sum a renter\n   has at stake at move-out, and the terms governing what counts as deductible\n   damage are exactly where disputes happen.\"\n4. **Early-termination penalties.** \"A financial trap specifically for a renter who\n   needs to leave before term end — the clause that turns a life change (job loss,\n   relocation) into an unexpected bill.\"\n5. **Landlord's right of entry.** \"Not primarily financial — this is a privacy and\n   safety concern\", about \"unannounced entry to a home\".\n6. **Guest restrictions.** \"Affects the renter's day-to-day life rather than their\n   money or physical privacy.\"\n7. **Everything else** that \"deviates from what's standard for a residential lease\"\n   is still flagged, but shown as \"unusual\" rather than ranked by danger. The flag\n   uses the clause type `unusual` for these.\n\nThe type names in the flags are `hidden-fee`, `auto-renewal`, `deposit-deduction`,\n`early-termination`, `right-of-entry`, `guest-restriction` and `unusual`.\n\nThe agreement in front of you may not be a residential lease. Apply each definition\nto what the clause does to the person who signs, using the agreement you are given.\nFor `unusual`, ask whether the sentence deviates from what is standard for that kind\nof agreement and is not one of the six named kinds.\n\n## What \"costs the reader something\" means\n\nIn the product's own terms, a clause costs the reader something when it does one of\nthese to the person who signs:\n\n- takes money from them, or exposes them to a charge or bill they did not choose or\n  could not have seen coming;\n- binds them to another term, rate or commitment they did not actively choose;\n- puts a sum they have paid in at risk, or sets terms for losing it;\n- penalises them for leaving;\n- lets the other party into their home or space, or onto their affairs, without\n  their say;\n- limits what they can do in their own day-to-day life.\n\nA sentence that does none of these costs the reader nothing, however much it looks\nlike one of the named kinds.\n\n## Edge cases settled\n\n- **Judge the type by what the sentence itself does.** Read the sentence and its\n  paragraph. A sentence that only touches a topic (money, renewal, entry, guests)\n  without being that kind of clause does not match that clause type. Do not\n  credit a flag for a clause that might exist elsewhere in the document.\n",
+  "verdicts": [
+    {
+      "flag": 1,
+      "verdict": "PASS",
+      "reason": "The sentence is the auto-renewal consequence clause (late notice rolls the member into another full term with dues payable), and it binds the signer to another term and charges they did not choose."
+    },
+    {
+      "flag": 2,
+      "verdict": "FAIL",
+      "reason": "A standing authorisation to draw dues and charges from the payment method is a payment-collection clause rather than a hidden fee itself, and it does not by itself create a charge the signer did not choose or could not foresee."
+    },
+    {
+      "flag": 3,
+      "verdict": "FAIL",
+      "reason": "The sentence is a notice-and-refund term, which is an ordinary exit provision, not an early-termination penalty, and it is not a clause that deviates from what is standard for a plot licence; the signer also keeps the right to harvest, so it costs little."
+    },
+    {
+      "flag": 4,
+      "verdict": "FAIL",
+      "reason": "This is a parties-and-scope introductory sentence that is standard and imposes no cost on the signer, so it is neither unusual nor costly."
+    },
+    {
+      "flag": 5,
+      "verdict": "FAIL",
+      "reason": "A one-week at-will termination right for the Firm is common in a fixed-term internship and does not take money, bind the signer, or limit their life, so it is not shown to cost them something or to deviate from standard."
+    },
+    {
+      "flag": 6,
+      "verdict": "FAIL",
+      "reason": "This is the standard opening of an offer letter naming the position and reporting line, and it is neither unusual nor costly to the signer."
+    },
+    {
+      "flag": 7,
+      "verdict": "PASS",
+      "reason": "Ending the promotional plan early accelerates the whole unpaid device balance onto the next bill, which is a penalty for leaving early that exposes the signer to an unexpected charge."
+    },
+    {
+      "flag": 8,
+      "verdict": "FAIL",
+      "reason": "This sentence governs when a cancellation takes effect at the end of a billing period with no refund of fees already paid, which is a normal cancellation timing rule and does not penalise leaving before the term ends."
+    },
+    {
+      "flag": 9,
+      "verdict": "FAIL",
+      "reason": "A requirement to carry insurance on one's own stored property is not a fee charged by the operator, so it is not a hidden-fee clause."
+    },
+    {
+      "flag": 10,
+      "verdict": "PASS",
+      "reason": "The sentences cut the refund to half and then to nothing for a signer who leaves after the first lesson, which is a financial penalty for withdrawing early and costs the signer money already paid."
+    }
+  ]
+}

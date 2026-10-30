@@ -1,0 +1,85 @@
+{
+  "run": "2026-10-30T17-01-20Z.json",
+  "flags": [
+    {
+      "number": 1,
+      "document": "adhesion-contract",
+      "clauseType": "auto-renewal",
+      "severity": "remove-modify",
+      "quotedSentence": "Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule."
+    },
+    {
+      "number": 2,
+      "document": "adhesion-contract",
+      "clauseType": "hidden-fee",
+      "severity": "remove-modify",
+      "quotedSentence": "You authorise Meridian to draw all dues, tuition and charges from the payment method on your account until this Agreement has ended and your balance is nil.",
+      "paragraph": "You authorise Meridian to draw all dues, tuition and charges from the payment method on your account until this Agreement has ended and your balance is nil."
+    },
+    {
+      "number": 3,
+      "document": "clean-document",
+      "clauseType": "unusual",
+      "severity": "push-on",
+      "quotedSentence": "Where the Plot Holder gives notice, no refund is due, and the Plot Holder may harvest whatever is ready before the notice period runs out.",
+      "paragraph": "The Plot Holder may end this Licence at any time by giving the Association thirty days written notice, and the Association may end it on the same thirty days written notice. Where the Association gives notice, it will refund the fee in proportion to the months left in the season. Where the Plot Holder gives notice, no refund is due, and the Plot Holder may harvest whatever is ready before the notice period runs out."
+    },
+    {
+      "number": 4,
+      "document": "internship-agreement",
+      "clauseType": "unusual",
+      "severity": "remove-modify",
+      "quotedSentence": "This Agreement is between Lowell and Kerr LLP (“the Firm”) and the person named on the Programme Schedule (“the Analyst”), and covers the twelve week Summer Analyst Programme beginning on the date shown on that Schedule.",
+      "paragraph": "This Agreement is between Lowell and Kerr LLP (“the Firm”) and the person named on the Programme Schedule (“the Analyst”), and covers the twelve week Summer Analyst Programme beginning on the date shown on that Schedule."
+    },
+    {
+      "number": 5,
+      "document": "internship-agreement",
+      "clauseType": "unusual",
+      "severity": "remove-modify",
+      "quotedSentence": "The Firm may end the Programme early for any reason on one week written notice.",
+      "paragraph": "The Programme is a fixed term engagement and carries no offer or promise of further employment. The Firm may end the Programme early for any reason on one week written notice."
+    },
+    {
+      "number": 6,
+      "document": "offer-letter",
+      "clauseType": "unusual",
+      "severity": "remove-modify",
+      "quotedSentence": "We are pleased to offer you the position of Senior Process Chemist at Ardent Biosciences Inc, reporting to the Director of Process Development at our Fern Hollow site.",
+      "paragraph": "We are pleased to offer you the position of Senior Process Chemist at Ardent Biosciences Inc, reporting to the Director of Process Development at our Fern Hollow site. This letter sets out the terms of the offer. Please sign and return it by 3 April 2026."
+    },
+    {
+      "number": 7,
+      "document": "phone-plan-terms",
+      "clauseType": "early-termination",
+      "severity": "push-on",
+      "quotedSentence": "Cancelling a promotional plan before the end of its term does not cancel a device instalment plan, and the unpaid instalment balance becomes due in full on your next bill.",
+      "paragraph": "Cancelling a promotional plan before the end of its term does not cancel a device instalment plan, and the unpaid instalment balance becomes due in full on your next bill."
+    },
+    {
+      "number": 8,
+      "document": "saas-subscription",
+      "clauseType": "early-termination",
+      "severity": "remove-modify",
+      "quotedSentence": "A cancellation made on or after the first day of a Billing Period takes effect at the end of that Billing Period, and the fee already collected for it is not refunded.",
+      "paragraph": "To stop the next Billing Period from starting on a monthly plan, cancel through the account settings page no later than the day before the current Billing Period ends. A cancellation made on or after the first day of a Billing Period takes effect at the end of that Billing Period, and the fee already collected for it is not refunded."
+    },
+    {
+      "number": 9,
+      "document": "storage-unit-rental",
+      "clauseType": "hidden-fee",
+      "severity": "push-on",
+      "quotedSentence": "The Occupant is required to keep insurance on the stored property for its full value and to produce evidence of it on request.",
+      "paragraph": "The Occupant is required to keep insurance on the stored property for its full value and to produce evidence of it on request. Where the Occupant does not, the Occupant carries the risk of loss and the Operator is not an insurer of anything in the unit."
+    },
+    {
+      "number": 10,
+      "document": "swim-lesson-registration",
+      "clauseType": "early-termination",
+      "severity": "remove-modify",
+      "quotedSentence": "A place given up later than that, and before the third lesson, is refunded at half the fee. After the third lesson no refund is made.",
+      "paragraph": "A place given up more than seven days before the first lesson is refunded in full. A place given up later than that, and before the third lesson, is refunded at half the fee. After the third lesson no refund is made."
+    }
+  ]
+}

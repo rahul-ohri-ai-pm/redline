@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label ten flags</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5f2;
+    --panel: #ffffff;
+    --text: #1d1d1b;
+    --muted: #5f5e59;
+    --line: #d9d6cf;
+    --accent: #1f4fd8;
+    --mark: #ffe58a;
+    --mark-text: #1d1d1b;
+    --pass: #14683a;
+    --pass-bg: #dff3e7;
+    --fail: #a1261f;
+    --fail-bg: #fbe3e1;
+    --warn-bg: #fff1c9;
+    --warn-line: #d9b44a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --panel: #212120;
+      --text: #ecebe6;
+      --muted: #a9a79f;
+      --line: #3a3936;
+      --accent: #8fb0ff;
+      --mark: #7a6513;
+      --mark-text: #fff7d6;
+      --pass: #7fd9a1;
+      --pass-bg: #163a26;
+      --fail: #ff9f98;
+      --fail-bg: #4a1f1c;
+      --warn-bg: #4a3d12;
+      --warn-line: #8a7220;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+  }
+  .banner {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+  }
+  .banner p { margin: 0 0 8px; }
+  .banner .ok { color: inherit; }
+  [hidden] { display: none !important; }
+  details > summary { cursor: pointer; font-weight: 600; }
+  details[open] > summary { margin-bottom: 10px; }
+  pre.prd {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font: 14px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0 0 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    max-height: 340px;
+    overflow: auto;
+  }
+  .rule { border-color: var(--accent); }
+  .rule p { margin: 0; }
+  .progress { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .chip {
+    min-width: 44px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .chip[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chip.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+  .chip.fail { background: var(--fail-bg); color: var(--fail); border-color: var(--fail); }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 14px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .paragraph {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0 0 16px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    max-height: 420px;
+    overflow: auto;
+  }
+  mark { background: var(--mark); color: var(--mark-text); padding: 1px 0; border-radius: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .verdict {
+    min-width: 110px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .verdict.pass[aria-pressed="true"] { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+  .verdict.fail[aria-pressed="true"] { background: var(--fail-bg); color: var(--fail); border-color: var(--fail); }
+  .plain {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+  }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  label.field { display: block; font-weight: 600; margin: 16px 0 6px; }
+  input[type="text"], textarea {
+    width: 100%;
+    font: inherit;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  .state { color: var(--muted); font-size: 14px; margin: 10px 0 0; min-height: 21px; }
+  .summary-line {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    margin: 0 0 10px;
+    word-break: break-word;
+  }
+  .ok { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Label ten flags</h1>
+  <p class="sub">Your call on each one. Labels save as you go.</p>
+
+  <div class="banner" id="offline" role="alert" hidden>
+    <p><strong>The server has stopped.</strong> Your labels are kept in this browser only until it is back. Start it again with <code>npm run label</code> and they will be saved to <code>labels.json</code>.</p>
+    <button type="button" class="plain" id="copyAll">Copy my labels to the clipboard</button>
+    <span class="ok" id="copyAllMsg" role="status"></span>
+  </div>
+
+  <div class="panel">
+    <details id="prdPanel" open>
+      <summary>PRD.md: what good looks like, and which clauses this product flags</summary>
+      <div id="prdBody"><p class="ok">Loading.</p></div>
+    </details>
+  </div>
+
+  <div class="panel rule">
+    <p><strong>PASS</strong> if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise <strong>FAIL</strong>.</p>
+  </div>
+
+  <div class="progress">
+    <span id="progressText" aria-live="polite">0 of 10 labelled</span>
+    <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+  </div>
+  <ol class="chips" id="chips" aria-label="Flags"></ol>
+
+  <section class="panel" id="card" aria-labelledby="cardTitle">
+    <h2 id="cardTitle">Loading.</h2>
+    <dl class="meta">
+      <dt>Document</dt><dd id="mDoc"></dd>
+      <dt>Clause type</dt><dd id="mType"></dd>
+      <dt>Severity</dt><dd id="mSev"></dd>
+    </dl>
+    <div class="paragraph" id="paragraph"></div>
+    <div class="row">
+      <button type="button" class="verdict pass" id="passBtn" aria-pressed="false">PASS</button>
+      <button type="button" class="verdict fail" id="failBtn" aria-pressed="false">FAIL</button>
+    </div>
+    <p class="state" id="flagState"></p>
+    <label class="field" for="note">Why, in one sentence</label>
+    <input type="text" id="note" autocomplete="off" maxlength="600">
+    <div class="nav">
+      <button type="button" class="plain" id="prevBtn">&larr; Previous</button>
+      <button type="button" class="plain" id="nextBtn">Next &rarr;</button>
+    </div>
+    <p class="hint">Left and right arrow keys move between flags when you are not typing in the box.</p>
+  </section>
+
+  <section class="panel" id="endPanel" hidden>
+    <h2>All ten labelled</h2>
+    <label class="field" for="judging">What changed in how you judge, if anything</label>
+    <textarea id="judging"></textarea>
+    <p class="summary-line" id="summaryLine"></p>
+    <button type="button" class="plain" id="copySummary">Copy this line</button>
+    <span class="ok" id="copySummaryMsg" role="status"></span>
+  </section>
+</main>
+
+<script>
+(function () {
+  var STORE_KEY = "redline-eval-labels-v1";
+  var flags = [];
+  var state = { version: 1, updatedAt: null, labels: {}, judgingChange: "" };
+  var current = 0;
+  var serverUp = true;
+  var saving = false;
+  var pendingSave = false;
+  var noteTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  // --- Local copy -----------------------------------------------------------
+  function readLocal() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function writeLocal() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ }
+  }
+
+  // --- Server ---------------------------------------------------------------
+  function getJson(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.json();
+    });
+  }
+  function putState() {
+    return fetch("/labels.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).then(function (r) { if (!r.ok) throw new Error("save " + r.status); });
+  }
+  function setServerUp(up) {
+    serverUp = up;
+    $("offline").hidden = up;
+  }
+  function flushSave() {
+    if (saving) { pendingSave = true; return; }
+    saving = true;
+    putState().then(function () { setServerUp(true); }, function () { setServerUp(false); }).then(function () {
+      saving = false;
+      if (pendingSave) { pendingSave = false; flushSave(); }
+    });
+  }
+  function commit(now) {
+    state.updatedAt = new Date().toISOString();
+    writeLocal();
+    if (now) { clearTimeout(noteTimer); flushSave(); }
+  }
+  function commitSoon() {
+    state.updatedAt = new Date().toISOString();
+    writeLocal();
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(flushSave, 400);
+  }
+  function flushPendingNote() {
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; flushSave(); }
+  }
+
+  // --- Label helpers --------------------------------------------------------
+  function entry(n, create) {
+    var key = String(n);
+    if (!state.labels[key] && create) {
+      state.labels[key] = { document: flags[n - 1].document, label: null, note: "", history: [] };
+    }
+    return state.labels[key] || null;
+  }
+  function counts() {
+    var pass = 0, fail = 0, done = 0, labelled = 0, changes = 0, i, e;
+    for (i = 1; i <= flags.length; i++) {
+      e = entry(i, false);
+      if (!e) continue;
+      if (e.label === "PASS") pass++;
+      if (e.label === "FAIL") fail++;
+      if (e.label) labelled++;
+      if (e.label && String(e.note || "").replace(/\s+/g, "") !== "") done++;
+      changes += (e.history || []).length;
+    }
+    return { pass: pass, fail: fail, labelled: labelled, complete: done, changes: changes };
+  }
+  function changesText(n) {
+    if (n === 0) return "no change of mind";
+    if (n === 1) return "changed my mind once";
+    return "changed my mind " + n + " times";
+  }
+
+  function setLabel(label) {
+    var e = entry(current + 1, true);
+    if (e.label === label) return;
+    if (e.label) {
+      e.history.push({ label: e.label, note: e.note, changedAt: new Date().toISOString() });
+    }
+    e.label = label;
+    commit(true);
+    render();
+  }
+
+  // --- Copy -----------------------------------------------------------------
+  function copyText(text, msgEl) {
+    var finished = false;
+    function done(ok) {
+      if (finished) return;
+      finished = true;
+      msgEl.textContent = ok ? "Copied." : "Copy failed. Select the text on the page and copy it by hand.";
+      setTimeout(function () { msgEl.textContent = ""; }, 3000);
+    }
+    // The synchronous copy works inside a click in Chrome, Safari and Firefox. The async API is the backup.
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (legacyCopy()) { done(true); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      setTimeout(function () { done(false); }, 2000);
+    } else {
+      done(false);
+    }
+  }
+
+  // --- Rendering ------------------------------------------------------------
+  function renderChips() {
+    var ul = $("chips");
+    ul.textContent = "";
+    flags.forEach(function (f, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      var e = entry(i + 1, false);
+      b.type = "button";
+      b.className = "chip" + (e && e.label ? (e.label === "PASS" ? " pass" : " fail") : "");
+      b.textContent = (i + 1) + (e && e.label ? " " + e.label : "");
+      b.setAttribute("aria-current", i === current ? "true" : "false");
+      b.setAttribute("aria-label", "Flag " + (i + 1) + (e && e.label ? ", " + e.label : ", not labelled"));
+      b.addEventListener("click", function () { go(i); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderParagraph(f) {
+    var box = $("paragraph");
+    box.textContent = "";
+    var at = f.paragraph.indexOf(f.quotedSentence);
+    if (at === -1) {
+      box.textContent = f.paragraph;
+      return;
+    }
+    var mark = document.createElement("mark");
+    mark.textContent = f.quotedSentence;
+    box.appendChild(document.createTextNode(f.paragraph.slice(0, at)));
+    box.appendChild(mark);
+    box.appendChild(document.createTextNode(f.paragraph.slice(at + f.quotedSentence.length)));
+    try { mark.scrollIntoView({ block: "nearest" }); } catch (e) { /* older browsers */ }
+  }
+
+  function render() {
+    if (!flags.length) return;
+    var f = flags[current];
+    var e = entry(current + 1, false);
+    var c = counts();
+
+    $("cardTitle").textContent = "Flag " + f.number + " of " + flags.length;
+    $("mDoc").textContent = f.document;
+    $("mType").textContent = f.clauseType;
+    $("mSev").textContent = f.severity;
+    renderParagraph(f);
+
+    $("passBtn").setAttribute("aria-pressed", e && e.label === "PASS" ? "true" : "false");
+    $("failBtn").setAttribute("aria-pressed", e && e.label === "FAIL" ? "true" : "false");
+    var noteEl = $("note");
+    if (document.activeElement !== noteEl) noteEl.value = e ? e.note || "" : "";
+
+    var line = "";
+    if (e && e.label) line = "Labelled " + e.label + ".";
+    else line = "Not labelled yet.";
+    if (e && e.history && e.history.length) {
+      line += " Changed " + e.history.length + (e.history.length === 1 ? " time." : " times.");
+    }
+    $("flagState").textContent = line;
+
+    $("progressText").textContent = c.labelled + " of " + flags.length + " labelled";
+    $("progressBar").style.width = (100 * c.labelled / flags.length) + "%";
+    $("prevBtn").disabled = current === 0;
+    $("nextBtn").disabled = current === flags.length - 1;
+    renderChips();
+
+    var complete = c.complete === flags.length;
+    $("endPanel").hidden = !complete;
+    if (complete) {
+      $("summaryLine").textContent = c.pass + " PASS, " + c.fail + " FAIL, " + changesText(c.changes);
+      if (document.activeElement !== $("judging")) $("judging").value = state.judgingChange || "";
+    }
+  }
+
+  function go(i) {
+    if (i < 0 || i >= flags.length) return;
+    flushPendingNote();
+    current = i;
+    render();
+  }
+
+  // --- Events ---------------------------------------------------------------
+  function wire() {
+    $("passBtn").addEventListener("click", function () { setLabel("PASS"); });
+    $("failBtn").addEventListener("click", function () { setLabel("FAIL"); });
+    $("prevBtn").addEventListener("click", function () { go(current - 1); });
+    $("nextBtn").addEventListener("click", function () { go(current + 1); });
+    $("note").addEventListener("input", function () {
+      var e = entry(current + 1, true);
+      e.note = $("note").value;
+      commitSoon();
+      var c = counts();
+      $("endPanel").hidden = c.complete !== flags.length;
+      if (!$("endPanel").hidden) render();
+    });
+    $("note").addEventListener("blur", flushPendingNote);
+    $("note").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); $("note").blur(); }
+    });
+    $("judging").addEventListener("input", function () {
+      state.judgingChange = $("judging").value;
+      commitSoon();
+    });
+    $("judging").addEventListener("blur", flushPendingNote);
+    $("copyAll").addEventListener("click", function () {
+      copyText(JSON.stringify(state, null, 2), $("copyAllMsg"));
+    });
+    $("copySummary").addEventListener("click", function () {
+      copyText($("summaryLine").textContent, $("copySummaryMsg"));
+    });
+    document.addEventListener("keydown", function (ev) {
+      var t = ev.target;
+      var tag = t && t.tagName ? t.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); go(current - 1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); go(current + 1); }
+    });
+    window.addEventListener("pagehide", flushPendingNote);
+    setInterval(function () {
+      getJson("/labels.json").then(function () {
+        if (!serverUp) { setServerUp(true); flushSave(); }
+      }, function () { setServerUp(false); });
+    }, 4000);
+  }
+
+  function renderPrd(sections) {
+    var body = $("prdBody");
+    body.textContent = "";
+    sections.forEach(function (s) {
+      var pre = document.createElement("pre");
+      pre.className = "prd";
+      pre.textContent = s.text;
+      body.appendChild(pre);
+    });
+  }
+
+  // --- Start ----------------------------------------------------------------
+  function newer(a, b) {
+    return a && a.updatedAt && (!b || !b.updatedAt || a.updatedAt > b.updatedAt);
+  }
+  function usable(s) {
+    return s && typeof s === "object" && s.labels && typeof s.labels === "object";
+  }
+
+  Promise.all([
+    getJson("/flags.json"),
+    getJson("/prd.json").catch(function () { return [{ text: "Could not load PRD.md." }]; }),
+    getJson("/labels.json").then(function (s) { return { ok: true, s: s }; }, function () { return { ok: false, s: null }; })
+  ]).then(function (r) {
+    flags = r[0].flags;
+    renderPrd(r[1]);
+    var local = readLocal();
+    var server = r[2].ok && usable(r[2].s) ? r[2].s : null;
+    if (usable(local) && (!server || newer(local, server))) {
+      state = local;
+      if (server) flushSave();
+    } else if (server) {
+      state = server;
+    }
+    if (!state.history && !state.labels) state.labels = {};
+    if (typeof state.judgingChange !== "string") state.judgingChange = "";
+    writeLocal();
+    setServerUp(r[2].ok);
+    wire();
+    var firstOpen = 0, i;
+    for (i = 1; i <= flags.length; i++) {
+      var e = entry(i, false);
+      if (!e || !e.label) { firstOpen = i - 1; break; }
+      firstOpen = i - 1;
+    }
+    current = firstOpen;
+    render();
+  }, function () {
+    $("cardTitle").textContent = "Could not load the flags.";
+    setServerUp(false);
+  });
+}());
+</script>
+</body>
+</html>

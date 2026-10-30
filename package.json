@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "smoke": "tsx scripts/smoke.ts",
-    "eval": "tsx eval/run.ts"
+    "eval": "tsx eval/run.ts",
+    "label": "node eval/labels/server.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
