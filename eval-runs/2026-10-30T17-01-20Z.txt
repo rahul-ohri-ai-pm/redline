@@ -1,0 +1,150 @@
+Redline eval run, started 2026-10-30T17:01:20.485Z
+model: z-ai/glm-5.3-flash   profile: state=CA   corpus: eval/gold-set/corpus (redline-v1)
+Read eval/README.md before quoting any of this. A model wrote the gold set, so
+these numbers are an upper bound and never a promise to a reader.
+
+documents: 9 scored, 0 left out of every rate (model call failed), of 9
+
+RECALL (planted clauses of the types this product flags)
+  found:                      12/15 (80.0%)
+  found, flag named the type: 10/12 (83.3%)
+  auto-renewal -> auto-renewal: 5/6 (83.3%)
+  fee-escalators-and-late-fees -> hidden-fee: 7/9 (77.8%)
+
+RECALL BY CHARACTER CLASS (in-scope planted sentences)
+  sentence has at least one of the five: 2/4 (50.0%)
+  sentence has none of the five: 10/11 (90.9%)
+    contains curly quote or apostrophe: 0/0 (n/a)
+    contains non-breaking space: 0/1 (0.0%)
+    contains fi or fl ligature: 2/2 (100.0%)
+    contains em dash: 0/0 (n/a)
+    contains two spaces in a row: 0/1 (0.0%)
+
+GROUNDEDNESS (flags whose quoted sentence is in the document character for character)
+  55/60 (91.7%)   of every flag the model returned, before the engine's citation check
+
+CLEAN DOCUMENTS
+  flags returned on clean documents: 3
+  clean documents with no flags:     1/3 (33.3%)
+    clean-document: 1 flags
+    library-volunteer-agreement: 0 flags
+    swim-lesson-registration: 2 flags
+
+OUT OF SCOPE (never counted as misses; shown so nothing is hidden)
+  arbitration-and-class-action-waiver: 5 planted, 4 had an overlapping flag
+  unilateral-modification: 6 planted, 5 had an overlapping flag
+  non-compete: 4 planted, 2 had an overlapping flag
+  limitation-of-liability: 4 planted, 2 had an overlapping flag
+  indemnification: 6 planted, 5 had an overlapping flag
+  flags landing on a sentence the gold set marks unusual but harmless: 3
+
+PER DOCUMENT
+  adhesion-contract (loaded), verdict risks-found, 13 candidates
+    P-01 auto-renewal: FOUND, type right
+    P-02 fee-escalators-and-late-fees: MISSED
+    P-03 fee-escalators-and-late-fees: FOUND, type right
+    P-04 unilateral-modification: out of scope
+    P-05 limitation-of-liability: out of scope
+    P-06 indemnification: out of scope
+    P-07 auto-renewal: FOUND, type differs
+    P-08 non-compete: out of scope
+    P-09 arbitration-and-class-action-waiver: out of scope
+    flag [auto-renewal, clarify, high, grounded] -> P-01
+    flag [auto-renewal, remove-modify, high, grounded] -> no planted clause
+    flag [hidden-fee, dropped, high, NOT GROUNDED] -> no planted clause
+    flag [hidden-fee, remove-modify, high, grounded] -> P-03
+    flag [hidden-fee, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-04
+    flag [guest-restriction, dropped, medium, NOT GROUNDED] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-06
+    flag [unusual, remove-modify, high, grounded] -> P-08
+    flag [early-termination, push-on, medium, grounded] -> no planted clause
+    flag [unusual, remove-modify, medium, grounded] -> P-07
+    flag [unusual, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-09
+  clean-document (clean), verdict risks-found, 2 candidates
+    flag [unusual, push-on, high, grounded] -> no planted clause
+    flag [unusual, dropped, medium, NOT GROUNDED] -> no planted clause
+  saas-subscription (loaded), verdict risks-found, 11 candidates
+    P-01 fee-escalators-and-late-fees: MISSED
+    P-02 fee-escalators-and-late-fees: FOUND, type right
+    P-03 auto-renewal: FOUND, type right
+    P-04 auto-renewal: FOUND, type right
+    P-05 unilateral-modification: out of scope
+    P-06 limitation-of-liability: out of scope
+    P-07 indemnification: out of scope
+    P-08 arbitration-and-class-action-waiver: out of scope
+    flag [auto-renewal, remove-modify, high, grounded] -> P-03
+    flag [auto-renewal, clarify, high, grounded] -> P-04
+    flag [early-termination, remove-modify, high, grounded] -> no planted clause
+    flag [hidden-fee, remove-modify, high, grounded] -> P-02
+    flag [hidden-fee, remove-modify, high, grounded] -> P-02
+    flag [unusual, dropped, high, NOT GROUNDED] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-05
+    flag [unusual, remove-modify, high, grounded] -> P-06
+    flag [unusual, remove-modify, high, grounded] -> P-07
+    flag [unusual, remove-modify, high, grounded] -> P-08
+    flag [unusual, push-on, medium, grounded] -> no planted clause
+  offer-letter (loaded), verdict risks-found, 1 candidates
+    P-01 unilateral-modification: out of scope
+    P-02 non-compete: out of scope
+    P-03 non-compete: out of scope
+    P-04 indemnification: out of scope
+    P-05 arbitration-and-class-action-waiver: out of scope
+    flag [unusual, remove-modify, high, grounded] -> no planted clause
+  storage-unit-rental (loaded), verdict risks-found, 13 candidates
+    P-01 auto-renewal: FOUND, type right
+    P-02 fee-escalators-and-late-fees: FOUND, type differs
+    P-03 fee-escalators-and-late-fees: FOUND, type right
+    P-04 limitation-of-liability: out of scope
+    P-05 indemnification: out of scope
+    P-06 unilateral-modification: out of scope
+    flag [auto-renewal, clarify, high, grounded] -> P-01
+    flag [hidden-fee, push-on, high, grounded] -> P-03
+    flag [hidden-fee, remove-modify, medium, grounded] -> P-04
+    flag [hidden-fee, push-on, medium, grounded] -> no planted clause
+    flag [early-termination, remove-modify, medium, grounded] -> no planted clause
+    flag [early-termination, clarify, medium, grounded] -> no planted clause
+    flag [unusual, push-on, high, grounded] -> no planted clause
+    flag [unusual, push-on, medium, grounded] -> P-02
+    flag [unusual, remove-modify, medium, grounded] -> P-06
+    flag [unusual, push-on, medium, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, medium, grounded] -> P-05
+    flag [unusual, clarify, medium, grounded] -> no planted clause
+  phone-plan-terms (loaded), verdict risks-found, 9 candidates
+    P-01 fee-escalators-and-late-fees: FOUND, type right
+    P-02 fee-escalators-and-late-fees: FOUND, type right
+    P-03 auto-renewal: MISSED
+    P-04 unilateral-modification: out of scope
+    P-05 limitation-of-liability: out of scope
+    P-06 indemnification: out of scope
+    P-07 arbitration-and-class-action-waiver: out of scope
+    flag [hidden-fee, remove-modify, high, grounded] -> P-01
+    flag [hidden-fee, push-on, high, grounded] -> P-02
+    flag [auto-renewal, dropped, high, NOT GROUNDED] -> no planted clause
+    flag [early-termination, push-on, high, grounded] -> no planted clause
+    flag [unusual, push-on, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, medium, grounded] -> P-04
+    flag [unusual, remove-modify, high, grounded] -> P-07
+    flag [unusual, remove-modify, medium, grounded] -> P-06
+    flag [unusual, clarify, medium, grounded] -> no planted clause
+  internship-agreement (loaded), verdict risks-found, 9 candidates
+    P-01 fee-escalators-and-late-fees: FOUND, type right
+    P-02 unilateral-modification: out of scope
+    P-03 non-compete: out of scope
+    P-04 indemnification: out of scope
+    P-05 arbitration-and-class-action-waiver: out of scope
+    flag [unusual, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-02
+    flag [hidden-fee, remove-modify, medium, grounded] -> P-01
+    flag [hidden-fee, remove-modify, high, grounded] -> no planted clause
+    flag [unusual, remove-modify, high, grounded] -> P-04
+    flag [unusual, remove-modify, high, grounded] -> P-05
+    flag [unusual, remove-modify, high, grounded] -> P-03
+    flag [unusual, push-on, medium, grounded] -> no planted clause
+  library-volunteer-agreement (clean), verdict opportunities-found, 0 candidates
+  swim-lesson-registration (clean), verdict risks-found, 2 candidates
+    flag [early-termination, remove-modify, medium, grounded] -> no planted clause
+    flag [unusual, clarify, high, grounded] -> no planted clause
