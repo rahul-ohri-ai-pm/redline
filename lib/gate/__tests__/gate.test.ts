@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { callModel, type CallModelOptions } from "../../openrouter";
 import { classifyDocument, type ModelCall } from "../classify";
-import { requestGate } from "../client";
+import { GATE_SIGNED_OUT_MESSAGE, requestGate } from "../client";
 import { handleGateRequest } from "../handler";
 import { runAnalysisIfLease } from "../run";
 import type { Report } from "../../analysis/types";
@@ -157,8 +157,26 @@ describe("/api/gate handler and client", () => {
       body: typeof body === "string" ? body : JSON.stringify(body),
     });
 
+  const getUser = async () => ({ id: "user-1" });
+
+  it("answers 401 when signed out and never calls the model", async () => {
+    const modelCall = vi.fn(stubModel);
+    const res = await handleGateRequest(post({ text: lease }), {
+      getUser: async () => null,
+      modelCall,
+    });
+    expect(res.status).toBe(401);
+    expect(modelCall).not.toHaveBeenCalled();
+  });
+
+  it("the client says the session ended on a 401", async () => {
+    expect(
+      await requestGate("x", async () => ({ ok: false, status: 401, json: async () => ({}) }))
+    ).toEqual({ status: "error", message: GATE_SIGNED_OUT_MESSAGE });
+  });
+
   it("answers with the document type for a text-only body", async () => {
-    const res = await handleGateRequest(post({ text: freelance }), { modelCall: stubModel });
+    const res = await handleGateRequest(post({ text: freelance }), { getUser, modelCall: stubModel });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ documentType: "freelance-agreement" });
   });
@@ -171,13 +189,14 @@ describe("/api/gate handler and client", () => {
     ["a bare string", "not json"],
   ])("rejects %s with 400 and never calls the model", async (_n, body) => {
     const modelCall = vi.fn(stubModel);
-    const res = await handleGateRequest(post(body), { modelCall });
+    const res = await handleGateRequest(post(body), { getUser, modelCall });
     expect(res.status).toBe(400);
     expect(modelCall).not.toHaveBeenCalled();
   });
 
   it("answers 502 when classification fails", async () => {
     const res = await handleGateRequest(post({ text: lease }), {
+      getUser,
       modelCall: async () => ({ nope: true }),
     });
     expect(res.status).toBe(502);

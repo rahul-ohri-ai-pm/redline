@@ -104,6 +104,11 @@ export function parseAnalyzeBody(body: unknown): ParsedBody {
   }
   const parsedSections = parseSections(sections);
   if (!parsedSections) return { ok: false, error: "The sections are malformed." };
+  // The model reads the sections, not `text`, so the limit has to hold for them too.
+  const sectionChars = parsedSections.reduce((n, s) => n + (s.text?.length ?? 0), 0);
+  if (sectionChars > MAX_TEXT_CHARS) {
+    return { ok: false, error: "That document is too long to analyze." };
+  }
   if (typeof title !== "string") return { ok: false, error: "Give the document a title." };
   const cleanTitle = title.replace(/\s+/g, " ").trim();
   if (cleanTitle === "") return { ok: false, error: "Give the document a title." };

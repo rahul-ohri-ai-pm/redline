@@ -490,6 +490,9 @@ re-review.
 
 ## 12. `/api/gate` is an unauthenticated model-spend endpoint on a public URL
 
+**Closed 26 Dec 2026:** the route now needs a signed-in user. There is still no
+rate limit. The rest of this section describes the code before the fix.
+
 **What is wrong.** `app/api/gate/route.ts:5-7` calls `handleGateRequest` with no
 session check. `lib/gate/handler.ts:3` says so in its own header: *"No session is
 required yet."* The middleware matcher excludes `api/` entirely
@@ -608,7 +611,7 @@ file.
 
 **Still true, not fixed.** `BUILD-REPORT.md:97` — *"`/api/gate` has no session
 check; `/api/analyze` does. Anyone can hit the gate and spend a model call."*
-Verified still accurate (finding 12). This is the most actionable line in the file.
+Verified accurate at the time of this audit (finding 12), closed 26 Dec 2026.
 
 **Your third bullet — lines 100 and 150.** Both are stale, but neither is quite
 "a defect since fixed left standing as a record":
