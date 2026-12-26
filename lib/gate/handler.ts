@@ -1,7 +1,7 @@
 /**
  * Request handling for `/api/gate`, kept apart from Next's route file so it
- * can be tested with a plain `Request`. No session is required yet; sign-in
- * arrives in tickets 09 and 11.
+ * can be tested with a plain `Request`. Signed-in callers only: each request
+ * spends a model call.
  */
 
 import { classifyDocument, type ClassifyDeps } from "./classify";
@@ -13,10 +13,19 @@ function json(body: unknown, status: number): Response {
   });
 }
 
+export interface GateHandlerDeps extends ClassifyDeps {
+  /** The signed-in user, or null. */
+  getUser: () => Promise<{ id: string } | null>;
+}
+
 export async function handleGateRequest(
   request: Request,
-  deps: ClassifyDeps = {}
+  deps: GateHandlerDeps
 ): Promise<Response> {
+  if (!(await deps.getUser())) {
+    return json({ error: "Sign in to check a document.", code: "signed-out" }, 401);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

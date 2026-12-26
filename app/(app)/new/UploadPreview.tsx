@@ -36,6 +36,7 @@ export function UploadPreview({ profileStatus }: { profileStatus: ProfileStatus 
   const [gate, setGate] = useState<GateOutcome | "checking" | null>(null);
   // Only the latest check may set state; an older answer for replaced text is dropped.
   const gateRun = useRef(0);
+  const signedOut = profileStatus.kind === "signed-out";
 
   async function runGate(text: string) {
     const run = ++gateRun.current;
@@ -46,7 +47,8 @@ export function UploadPreview({ profileStatus }: { profileStatus: ProfileStatus 
 
   function handleOutcome(next: ParseOutcome) {
     setOutcome(next);
-    if (next.ok) void runGate(next.text);
+    // The check needs an account; signed out, the panel below asks for sign-in instead.
+    if (next.ok && !signedOut) void runGate(next.text);
     else {
       gateRun.current++;
       setGate(null);
@@ -181,7 +183,7 @@ export function UploadPreview({ profileStatus }: { profileStatus: ProfileStatus 
                 </div>
               )}
 
-              {gate && gate !== "checking" && gate.status === "pass" && (
+              {(signedOut || (gate && gate !== "checking" && gate.status === "pass")) && (
                 <AnalyzePanel
                   key={`${source}:${outcome.text.length}:${outcome.text.slice(0, 40)}`}
                   text={outcome.text}

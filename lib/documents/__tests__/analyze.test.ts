@@ -9,7 +9,7 @@ import type { FetchLike } from "../../openrouter";
 import { parseFile, type ParseOutcome } from "../../parse";
 import { createMemoryProfileStore } from "../../profile/memory-store";
 import type { GateOutcome } from "../../gate/types";
-import { handleAnalyzeRequest, type AnalyzeHandlerDeps } from "../analyze-handler";
+import { handleAnalyzeRequest, MAX_TEXT_CHARS, type AnalyzeHandlerDeps } from "../analyze-handler";
 import { requestAnalysis, titleFromFileName, type AnalyzeFetch } from "../client";
 import { createMemoryDocumentStore } from "../memory-store";
 
@@ -171,6 +171,19 @@ describe("session and request shape", () => {
     expect(res.status).toBe(400);
     expect(h.analyzed).toHaveLength(0);
     expect(await h.documents.list("u1")).toEqual([]);
+  });
+
+  it("applies the length limit to the sections too, since those are what the model reads", async () => {
+    const h = harness();
+    const big = { id: "s1", readable: true, text: "a".repeat(MAX_TEXT_CHARS / 2 + 1) };
+    const res = await h.handle("user-a", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: "short", sections: [big, big], title: "t" }),
+    });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toContain("too long");
+    expect(h.modelCalls()).toBe(0);
   });
 
   it("asks for a saved profile first and does not call the model", async () => {

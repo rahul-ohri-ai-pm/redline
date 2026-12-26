@@ -35,7 +35,7 @@ function describeProfile(p: ProfileSummary): string {
 }
 
 /**
- * Shown once the gate has passed: title, the profile that will be used, and
+ * Shown once the gate has passed, or as a sign-in prompt when signed out: title, the profile that will be used, and
  * the Analyze button. Sends only the previewed text, its sections and the
  * title.
  */
